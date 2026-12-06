@@ -18,6 +18,10 @@ Connect a controller before launching a game, and pair Bluetooth devices through
 
 Choose **Performance → DS / 3DS screen layout**, select stacked or side-by-side, save the setting and relaunch. For the supported cores, click or drag on the lower screen—on the right in side-by-side mode—to send touch input. Black borders do not register touches. Core and game behavior varies, and physical mouse input still needs further testing. See [Nintendo Systems](Nintendo-Systems) and the [3DS guide](https://logandoesthings.github.io/open-game-library/guide/nintendo-3ds-testing.html).
 
+## Optional 3DS homebrew audio
+
+For selected Azahar `.3dsx` homebrew, **Diagnostics → Prepare selected 3DS homebrew audio…** can create a non-overwriting, zero-filled marker in the game's virtual SD. Close the game first. The marker is for high-level audio emulation, is not console firmware, and may not help every title. See [Nintendo Systems](Nintendo-Systems) for the test results and limitations.
+
 ## Display and performance
 
 Performance settings apply on the next launch. The `auto` renderer is a starting point for software-frame presentation, not a guarantee or benchmark. Nearest and linear are scaling filters; changing them does not increase internal game resolution. Window scale changes the starting size. DeSmuME's separate internal resolution and thread settings can affect resource use and may not be supported by every core build. For details see the [performance guide](https://logandoesthings.github.io/open-game-library/guide/performance.html).

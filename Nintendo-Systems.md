@@ -12,6 +12,12 @@ The project has reached SoulSilver's information menu with simulated input, but 
 
 Choose **Nintendo 3DS**, register a compatible Azahar libretro core and launch compatible content. Use the layout setting described in [Setup and Controls](Setup-and-Controls). A local homebrew title has been run and its score restored after relaunch, but that does not establish commercial-game compatibility or physical audio and input.
 
+### If homebrew has no audio
+
+Some Azahar `.3dsx` homebrew checks its virtual SD for a DSP file before starting audio. In a controlled test, the same title produced no audio frames without the file but delivered non-silent samples to a muted backend with a zero-filled placeholder. To try the optional high-level-audio setup, close the game, select its 3DS homebrew entry, then choose **Diagnostics → Prepare selected 3DS homebrew audio…** and confirm. Relaunch to test. The action creates a per-game placeholder without replacing an existing file.
+
+This placeholder is **not firmware** and does not implement low-level DSP emulation. It may not help every title and does not decrypt games. Audio device initialization and nonzero samples do not prove that sound is audible through physical speakers. See the [3DS testing guide](https://logandoesthings.github.io/open-game-library/guide/nintendo-3ds-testing.html) for the measured test and limitations. The action is available in source after PR #13; existing packages need rebuilding before they include it.
+
 If the core reports **encrypted content**, changing a filename or extension does not decrypt it. Savepoint does not currently offer a validated automatic decryption or 3DS key-import flow. Use the linked guide to obtain a compatible dump from your own console and game: [3DS setup and testing](https://logandoesthings.github.io/open-game-library/guide/nintendo-3ds-testing.html).
 
 ## GameCube and Wii
